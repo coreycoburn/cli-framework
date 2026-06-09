@@ -17,6 +17,7 @@ func main() {
 		commands.TraceCmd(),
 		commands.RetextCmd(),
 		commands.OptimizeCmd(),
+		commands.PdfCmd(),
 	)
 
 	app.Execute()

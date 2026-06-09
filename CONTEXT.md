@@ -33,8 +33,17 @@ perceptible change to appearance (SVG minification, PNG quantization and
 lossless compression).
 _Avoid_: compress, shrink, minify (these name techniques, not the operation)
 
+**Render**:
+A _presentational export_ of a source document to a fixed-layout output —
+reinterpreting the source through a theme and a layout engine, not preserving it
+byte-for-byte (e.g. Markdown → PDF via headless Chrome, with Tailwind Typography
+styling and Mermaid blocks drawn as diagrams). Unlike **Convert** (faithful) the
+output is a styled view of the source, deliberately not a re-encoding of it.
+_Avoid_: convert (a render is themed and lossy in layout), print, export
+
 **Design asset**:
 An image or vector file that kit operates on — currently PNG, SVG, and EPS.
+The render command also accepts Markdown as a source document.
 
 ## Example dialogue
 

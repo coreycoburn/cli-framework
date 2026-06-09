@@ -72,6 +72,38 @@ func stdinIsTerminal() bool {
 	return term.IsTerminal(int(os.Stdin.Fd()))
 }
 
+// findChrome locates a Chrome/Chromium executable for headless rendering.
+// It honours PUPPETEER_EXECUTABLE_PATH first (so it shares config with mmdc),
+// then falls back to the standard macOS app locations. Returns the path or an
+// error with an install hint.
+func findChrome() (string, error) {
+	if p := os.Getenv("PUPPETEER_EXECUTABLE_PATH"); p != "" {
+		if _, err := os.Stat(p); err == nil {
+			return p, nil
+		}
+	}
+	candidates := []string{
+		"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+		"/Applications/Chromium.app/Contents/MacOS/Chromium",
+		"/Applications/Google Chrome Canary.app/Contents/MacOS/Google Chrome Canary",
+		"/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+	}
+	for _, c := range candidates {
+		if _, err := os.Stat(c); err == nil {
+			return c, nil
+		}
+	}
+	if p, err := exec.LookPath("chromium"); err == nil {
+		return p, nil
+	}
+	return "", fmt.Errorf("no Chrome/Chromium found — install Google Chrome, or set PUPPETEER_EXECUTABLE_PATH to a Chrome binary")
+}
+
+// openFile opens a file with the macOS default application.
+func openFile(path string) error {
+	return exec.Command("open", path).Run()
+}
+
 // humanBytes formats a byte count as a human-readable string.
 func humanBytes(b int) string {
 	if b >= 1024 {
