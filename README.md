@@ -107,11 +107,6 @@ kit convert logo.eps logo.svg --optimize   # convert + SVG optimize pass
 | `-v, --version` | Print version                                 |
 | `-h, --help`    | Help for any command                          |
 
-## Other CLIs in this repo
-
-- **`confluence`** — personal Confluence CLI for fetching pages. Install via
-  `brew install coreycoburn/tap/confluence`.
-
 ## Development
 
 See [`CLAUDE.md`](./CLAUDE.md) for the framework internals (the `pkg/forge`
